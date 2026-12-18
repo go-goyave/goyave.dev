@@ -241,6 +241,15 @@
 	text-decoration: none !important;
 }
 
+/* VersionDropdown */
+.VPNavBarMenuGroup .text {
+	color: var(--vp-c-text-0) !important;
+}
+
+.VPNavBarMenuGroup:hover .text {
+	color: var(--vp-c-brand-1) !important;
+}
+
 /**
  * Component: Home
  * -------------------------------------------------------------------------- */

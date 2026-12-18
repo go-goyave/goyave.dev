@@ -1,11 +1,15 @@
 <script setup>
 import DefaultTheme from 'vitepress/theme'
+import VersionWarning from './VersionWarning.vue'
 
 const { Layout } = DefaultTheme
 </script>
 
 <template>
   <Layout>
+    <template #doc-before>
+      <VersionWarning />
+    </template>
     <template #sidebar-nav-before>
       <div class="become-sponsor">
         <a

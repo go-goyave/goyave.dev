@@ -5,12 +5,14 @@ import './style.css'
 import Layout from './Layout.vue'
 import { nextTick, onMounted, watch } from 'vue'
 import mediumZoom from 'medium-zoom'
+import VersionDropdown from './VersionDropdown.vue'
 import { pageView } from './pageviews'
 
 export default {
   extends: DefaultTheme,
   Layout: Layout,
   enhanceApp({ app, router, siteData }) {
+		app.component("VersionDropdown", VersionDropdown)
   },
 	setup() {
     onMounted(() => {
