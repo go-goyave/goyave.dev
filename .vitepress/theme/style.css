@@ -178,11 +178,13 @@
 }
 
 .VPNavBar.home {
-	--vp-navbar-background: hsla(0, 0%, 100%, 0.01) !important;
+	--vp-nav-bg-color: hsla(0, 0%, 100%, 0.01) !important;
+	--vp-nav-home-bg-color: transparent;
+	--vp-nav-backdrop-filter: blur(12px);
 }
 
 .VPNavBar.home.top {
-	--vp-navbar-background: transparent !important;
+	--vp-nav-bg-color: transparent !important;
 }
 
 .VPNav:has(> .VPNavBar.home) {
@@ -193,19 +195,11 @@
 	.VPNav:has(> .VPNavBar.home) {
 		position: fixed;
 	}
-
-	.VPNavBar.home {
-		background: var(--vp-navbar-background) !important;
-		backdrop-filter: blur(12px);
-	}
 }
 
-.dark .VPNavBar.home {
-	--vp-navbar-background: hsla(0, 0%, 0%, 0.01);
-}
-
-.dark .VPNavBar.home:not(.top) {
-	--vp-navbar-background: hsla(0, 0%, 0%, 0.15);
+.VPHome .vp-doc img,
+.vp-doc .custom-block.center img {
+	margin: 0;
 }
 
 .VPNavBar.home>.divider {
@@ -383,16 +377,20 @@ html:has(.VPContent.is-home) {
  * -------------------------------------------------------------------------- */
 
 .DocSearch {
-	--docsearch-primary-color: var(--vp-c-brand-1) !important;
+	--docsearch-primary-color: var(--vp-c-brand-1);
+	--docsearch-highlight-color: var(--vp-c-brand-1);
+	--docsearch-hit-highlight-color: var(--vp-c-brand-1);
 	--docsearch-container-background: color-mix(in srgb, var(--vp-c-brand-soft) 50%, transparent);
 }
 
-.dark [class*="DocSearch"] {
-	--docsearch-highlight-color: var(--vp-c-brand-2) !important;
+.dark .DocSearch {
+	--docsearch-highlight-color: var(--vp-c-brand-2);
 }
 
-.dark [class*="DocSearch"] .DocSearch-Hit[aria-selected="true"] {
-	--docsearch-highlight-color: var(--vp-c-brand-0) !important;
+.DocSearch-Hit[aria-selected="true"] {
+	--docsearch-text-color: var(--vp-c-white);
+	--docsearch-secondary-text-color: var(--vp-c-white);
+	--docsearch-highlight-color: var(--vp-c-white);
 }
 
 /**

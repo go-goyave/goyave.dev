@@ -1,6 +1,6 @@
 import { HeadConfig, defineConfig } from 'vitepress'
-import { monoContainerPlugin } from './plugins/mono_container'
-import { alignContainerPlugin } from './plugins/align_container'
+import { monoContainerPlugin } from './plugins/mono_container.ts'
+import { alignContainerPlugin } from './plugins/align_container.ts'
 import svgLoader from 'vite-svg-loader'
 
 const title = 'Goyave'
@@ -22,7 +22,7 @@ export default defineConfig({
       md.use(alignContainerPlugin)
     },
 		image: {
-      lazyLoading: true
+      lazyLoad: true
     },
 		theme: {
 			dark: 'dark-plus',

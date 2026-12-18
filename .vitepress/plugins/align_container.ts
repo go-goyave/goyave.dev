@@ -1,16 +1,16 @@
 import type MarkdownIt from 'markdown-it'
-import type { RenderRule } from 'markdown-it/lib/renderer'
+import type { PluginWithParams, RendererRule } from 'markdown-it'
 import container from 'markdown-it-container'
 
 export const alignContainerPlugin = (md: MarkdownIt) => {
   md.use(...createContainer('center', md))
 }
 
-type ContainerArgs = [typeof container, string, { render: RenderRule }]
+type ContainerArgs = [PluginWithParams, string, { render: RendererRule }]
 
 function createContainer(klass: string, md: MarkdownIt): ContainerArgs {
   return [
-    container,
+    container as unknown as PluginWithParams,
     klass,
     {
       render(tokens, idx, _options, env) {
